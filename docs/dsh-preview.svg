@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <defs>
+    <clipPath id="screen-clip">
+      <rect x="48" y="64" width="244" height="172" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <rect width="640" height="300" rx="28" fill="#0f172a"/>
+  <circle cx="72" cy="42" r="112" fill="#1e293b" opacity=".8"/>
+  <circle cx="590" cy="282" r="120" fill="#172554" opacity=".8"/>
+  <circle cx="590" cy="58" r="4" fill="#3fb8a0" opacity=".7"/>
+  <circle cx="376" cy="50" r="3" fill="#818cf8" opacity=".8"/>
+  <circle cx="600" cy="236" r="3" fill="#fbbf24" opacity=".65"/>
+  <circle cx="370" cy="252" r="3.5" fill="#3fb8a0" opacity=".45"/>
+  <circle cx="583" cy="160" r="2.5" fill="#93c5fd" opacity=".6"/>
+  <circle cx="602" cy="120" r="2" fill="#64748b" opacity=".7"/>
+
+  <!-- A small game screen: sky, hills, platforms, coins, and a hero -->
+  <g clip-path="url(#screen-clip)">
+    <rect x="48" y="64" width="244" height="172" fill="#172554"/>
+    <circle cx="248" cy="118" r="28" fill="#f59e0b" fill-opacity=".14"/>
+    <circle cx="248" cy="118" r="18" fill="#f59e0b"/>
+    <rect x="166" y="104" width="38" height="8" rx="4" fill="#cbd5e1" fill-opacity=".22"/>
+    <rect x="180" y="115" width="24" height="6" rx="3" fill="#cbd5e1" fill-opacity=".16"/>
+    <path d="M48 188C78 150 112 146 148 176C176 199 218 180 240 158C262 136 280 142 292 160V236H48V188Z" fill="#1e3a8a"/>
+    <path d="M48 214C86 180 122 186 156 206C188 170 224 180 260 204C272 212 282 216 292 216V236H48V214Z" fill="#2563eb"/>
+
+    <rect x="72" y="196" width="82" height="11" rx="5.5" fill="#334155"/>
+    <rect x="190" y="176" width="68" height="10" rx="5" fill="#334155"/>
+    <rect x="160" y="206" width="26" height="6" rx="3" fill="#475569"/>
+
+    <circle cx="166" cy="158" r="5.5" fill="#fbbf24"/>
+    <circle cx="180" cy="144" r="4" fill="#fbbf24" opacity=".75"/>
+    <circle cx="197" cy="154" r="3.2" fill="#fde68a" opacity=".8"/>
+
+    <path d="M242 176V156" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+    <path d="M242 156L256 160L242 164V156Z" fill="#fbbf24"/>
+
+    <ellipse cx="114" cy="197.5" rx="19" ry="3.2" fill="#0b1220" opacity=".4"/>
+    <path d="M114 151V146" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="114" cy="144.5" r="2.2" fill="#fbbf24"/>
+    <circle cx="114" cy="159.5" r="9.5" fill="#fde68a"/>
+    <rect x="100.5" y="166" width="27" height="26" rx="8" fill="#f8fafc"/>
+    <rect x="109.25" y="157.25" width="2.5" height="2.5" rx="1.25" fill="#0f172a"/>
+    <rect x="116.25" y="157.25" width="2.5" height="2.5" rx="1.25" fill="#0f172a"/>
+    <path d="M110.5 163.5C112 164.8 116 164.8 117.5 163.5" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="103" y="190" width="9" height="6" rx="3" fill="#0f172a"/>
+    <rect x="116" y="190" width="9" height="6" rx="3" fill="#0f172a"/>
+
+    <rect x="48" y="64" width="244" height="32" fill="#1e293b"/>
+    <circle cx="64" cy="80" r="3.5" fill="#fb7185"/>
+    <circle cx="76" cy="80" r="3.5" fill="#fbbf24"/>
+    <circle cx="88" cy="80" r="3.5" fill="#34d399"/>
+    <rect x="250" y="76" width="28" height="8" rx="4" fill="#334155"/>
+  </g>
+  <rect x="48" y="64" width="244" height="172" rx="20" stroke="#334155" stroke-width="2"/>
+  <path d="M50 96H290" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- The screen connects to a hub, which fans out to three skill tokens -->
+  <path d="M300 150H324" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"/>
+  <circle cx="338" cy="150" r="17" stroke="#3fb8a0" stroke-opacity=".2" stroke-width="2" stroke-dasharray="2 7"/>
+  <path d="M338 150C360 150 364 90 392 90" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+  <path d="M338 150C400 150 434 108 514 108" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+  <path d="M338 150C370 150 382 212 450 212" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="392" y="64" width="52" height="52" rx="16" fill="#4338ca" stroke="#818cf8" stroke-width="2"/>
+  <path d="M418 75L421.4 83.6L430 87L421.4 90.4L418 99L414.6 90.4L406 87L414.6 83.6L418 75Z" fill="#f8fafc"/>
+
+  <rect x="514" y="82" width="52" height="52" rx="16" fill="#0f766e" stroke="#2dd4bf" stroke-width="2"/>
+  <path d="M528 105V111M534 99V117M540 94V122M546 100V116M552 104V112" stroke="#ccfbf1" stroke-width="3.2" stroke-linecap="round"/>
+
+  <rect x="450" y="186" width="52" height="52" rx="16" fill="#b45309" stroke="#fbbf24" stroke-width="2"/>
+  <path d="M465 202L456 212L465 222M487 202L496 212L487 222" stroke="#fef3c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M480 199L472 225" stroke="#fef3c7" stroke-width="3" stroke-linecap="round"/>
+
+  <circle cx="338" cy="150" r="9" fill="#0f172a" stroke="#3fb8a0" stroke-width="3.5"/>
+  <circle cx="338" cy="150" r="2.6" fill="#3fb8a0"/>
+</svg>

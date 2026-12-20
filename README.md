@@ -96,6 +96,7 @@ Open-source game development skills for AI coding agents. Created and maintained
 - [How the router picks skills](#how-the-router-picks-skills)
 - [Catalog](#catalog)
 - [Agent compatibility](#agent-compatibility)
+- [DeepSeek Harness plugin](#deepseek-harness-plugin)
 - [Contributing](#contributing)
 
 ## Quick start
@@ -419,6 +420,17 @@ Desktop), Cline, Kiro and Antigravity read it too. In Claude Code you can also i
 everything as a [Claude Code plugin](docs/INSTALLATION.md#claude-code-plugin).
 
 [Installation options](docs/INSTALLATION.md) · [Project folders and shortcuts](docs/COMPATIBILITY.md#where-each-agent-looks-for-skills)
+
+## DeepSeek Harness plugin
+
+This repository is also a self-contained [DeepSeek Harness (DSH) plugin](docs/DSH.md). It
+registers all 82 skills and the router through DSH's native skills provider, so you can
+install the bundle once instead of copying skill folders into each project. In DSH, use
+**Plugins** > **Add plugin** to install this repository folder as a local bundle, start a
+new session, and type `/router` (or `/game-loop`). The plugin also tells the agent to load
+`router` first for game-development work and ships `awesome_gamedev_probe` to check that
+all 83 entries are mounted. See the [plugin guide](docs/DSH.md) for installation,
+configuration, and the same-name audit.
 
 ## A focused change in an existing project
 

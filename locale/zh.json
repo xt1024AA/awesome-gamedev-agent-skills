@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Awesome GameDev Agent Skills",
+    "description": "把 Awesome GameDev Agent Skills 技能库接入 DeepSeek Harness：82 个游戏开发技能和 router 注册到原生技能目录。在插件页选择添加本地插件并选中本仓库目录即可安装；安装后在新会话输入 /router 或 /game-loop 即可使用；插件还会添加一条“先加载 router”的提示，并提供 awesome_gamedev_probe 诊断工具。所有技能均保留上游名称（构建时检查未发现同名冲突）。引擎工具链与素材包不随包提供，仍需按技能说明安装。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

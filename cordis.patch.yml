@@ -1,0 +1,5 @@
+# DeepSeek Harness bundle patch: add this repository as one host plugin.
+- insert:
+    - id: dsh-awesome-gamedev-agent-skills
+      name: dsh-awesome-gamedev-agent-skills
+      config: {}

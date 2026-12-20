@@ -1,0 +1,43 @@
+{
+  "name": "dsh-awesome-gamedev-agent-skills",
+  "version": "3.0.1-dsh.1",
+  "private": true,
+  "description": "DeepSeek Harness plugin for awesome-gamedev-agent-skills: 82 game-development skills plus the router, registered through DSH's native skills provider.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "skills",
+    "router",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "docs/*.md",
+    "docs/assets",
+    "docs/dsh-preview.svg",
+    "tests/dsh",
+    "README.md",
+    "CHANGELOG.md",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --test tests/dsh/plugin.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4",
+    "node": ">=22"
+  },
+  "license": "Apache-2.0"
+}

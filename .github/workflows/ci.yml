@@ -20,6 +20,10 @@ jobs:
         with:
           python-version: '3.12'
 
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
       # Execute the published engine-neutral C# AI examples as well as the Python tests.
       - uses: actions/setup-dotnet@v5
         with:
@@ -42,6 +46,9 @@ jobs:
 
       - name: Validate SKILL.md frontmatter and links
         run: python scripts/validate-skills.py --strict
+
+      - name: Test the DeepSeek Harness plugin
+        run: node --test tests/dsh/plugin.test.mjs
 
       # Offline validation. Never send contributor prompts to a paid judge in CI.
       - name: Check trigger evals

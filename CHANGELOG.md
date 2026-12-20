@@ -5,6 +5,14 @@ and releases use [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **DeepSeek Harness plugin.** The repository root is now a DSH bundle without changing any
+  upstream skill: it registers the 82 skills and the router as one native skills provider,
+  adds a short "load router first" prompt hint, and ships an `awesome_gamedev_probe` mount
+  check. Install the folder from DSH **Plugins** > **Add plugin**; see [the plugin guide](docs/DSH.md). No skills
+  were renamed: the [same-name audit](docs/DSH.md#same-name-skills) found no clashes.
+
 ### Changed
 
 - **Skills start on their own more often.** The README and install guide give one line to add

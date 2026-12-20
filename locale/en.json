@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Awesome GameDev Agent Skills",
+    "description": "Brings the Awesome GameDev Agent Skills library into DeepSeek Harness: 82 game-development skills plus the router, registered in the native skills catalog. Install this repository folder from Plugins > Add plugin, then type /router or /game-loop in a new session; the plugin also adds a short prompt hint to load router first and exposes awesome_gamedev_probe for diagnostics. Every skill keeps its upstream name (the build-time audit found no same-name clashes). Engine toolchains and asset packs are not bundled and still need to be installed as the skills instruct.",
+    "detail": "docs/DETAIL.md"
+  }
+}
