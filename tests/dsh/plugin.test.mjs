@@ -55,10 +55,6 @@ function createHost() {
         return () => host.sections.delete(section.name)
       },
     },
-    inject(dependencies, callback) {
-      callback(ctx)
-      return () => {}
-    },
     logger: {
       info(message) {
         host.logs.push(String(message))
@@ -174,7 +170,8 @@ test('apply mounts the skills provider, routing hint, and probe tool', async () 
   apply(ctx)
 
   assert.equal(pluginName, PLUGIN_NAME)
-  assert.deepEqual(inject, ['skills'])
+  assert.deepEqual(inject, ['skills', 'tools', 'systemPrompt'])
+  assert.equal('inject' in ctx, false)
   assert.equal(host.providers.length, 1)
   assert.equal(host.providers[0].name, PROVIDER_NAME)
   assert.ok(host.logs.some((line) => line.includes(`[awesome-gamedev] loaded v${PLUGIN_VERSION}`)))
@@ -228,6 +225,44 @@ test('routingHint: false keeps the provider and probe but omits the prompt secti
   assert.equal(report.routingHintRegistered, false)
   assert.equal(report.skillsCount, 83)
   assert.equal((await host.providers[0].list()).length, 83)
+})
+
+test('probe output schema stays inside the DSH enforced JSON-schema subset', () => {
+  const { host, ctx } = createHost()
+  apply(ctx)
+
+  const schema = host.tools.get('awesome_gamedev_probe').output.schema
+  const allowedKeywords = new Set([
+    'type',
+    'oneOf',
+    'properties',
+    'required',
+    'additionalProperties',
+    'items',
+    'enum',
+    'const',
+    'description',
+    'title',
+    'default',
+    'examples',
+  ])
+  const visit = (node, path) => {
+    for (const key of Object.keys(node)) assert.ok(allowedKeywords.has(key), `${path}.${key} is supported`)
+    if ('additionalProperties' in node) {
+      assert.equal(typeof node.additionalProperties, 'boolean', `${path}.additionalProperties is boolean`)
+    }
+    for (const [key, child] of Object.entries(node.properties ?? {})) visit(child, `${path}.properties.${key}`)
+    for (const [index, child] of (node.oneOf ?? []).entries()) visit(child, `${path}.oneOf[${index}]`)
+    if (node.items !== undefined) visit(node.items, `${path}.items`)
+  }
+  visit(schema, 'output.schema')
+
+  const categories = schema.properties.skillsByCategory
+  assert.equal(categories.additionalProperties, false)
+  assert.deepEqual(Object.keys(categories.properties).sort(), Object.keys(EXPECTED_CATEGORIES).sort())
+  for (const category of Object.keys(EXPECTED_CATEGORIES)) {
+    assert.equal(categories.properties[category].type, 'integer')
+  }
 })
 
 test('the bundle manifest describes a local DSH plugin with the shipped files', () => {

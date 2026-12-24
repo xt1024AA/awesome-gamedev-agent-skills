@@ -6,19 +6,22 @@
  * and exposes a small read-only mount probe. The plugin does not modify
  * skill files, user settings, or project files.
  */
-import { relative, sep } from 'node:path'
+import { readFileSync } from 'node:fs'
+import { join, relative, sep } from 'node:path'
 import {
   PLUGIN_NAME,
   PLUGIN_ROOT,
-  PLUGIN_VERSION,
   PROVIDER_NAME,
   createSkillsProvider,
 } from './lib/skills.js'
 
 export const name = PLUGIN_NAME
-export const inject = ['skills']
+export const inject = ['skills', 'tools', 'systemPrompt']
 
 const TAG = '[awesome-gamedev]'
+const PLUGIN_VERSION = JSON.parse(
+  readFileSync(join(PLUGIN_ROOT, 'package.json'), 'utf8'),
+).version
 const ROUTING_SECTION_NAME = 'awesome-gamedev:routing'
 const ROUTING_HINT = 'For any game-development task, load the `router` skill first and follow the skill it points to.'
 const PROBE_TOOL_NAME = 'awesome_gamedev_probe'
@@ -37,7 +40,19 @@ const PROBE_OUTPUT_SCHEMA = {
     skillsCount: { type: 'integer' },
     skillsByCategory: {
       type: 'object',
-      additionalProperties: { type: 'integer' },
+      additionalProperties: false,
+      properties: {
+        disciplines: { type: 'integer' },
+        'other-engines': { type: 'integer' },
+        genres: { type: 'integer' },
+        ebitengine: { type: 'integer' },
+        workflows: { type: 'integer' },
+        godot: { type: 'integer' },
+        'web-engines': { type: 'integer' },
+        router: { type: 'integer' },
+        unity: { type: 'integer' },
+        unreal: { type: 'integer' },
+      },
     },
     skillNames: {
       type: 'array',
@@ -146,7 +161,8 @@ function createProbeTool({ provider, state }) {
 
 /**
  * Mount the skills provider, the routing hint, and the diagnostic tool.
- * @param {object} ctx - Cordis host plugin context with the `skills` service.
+ * @param {object} ctx - Cordis host plugin context with the skills, tools, and
+ *   system-prompt services declared by `inject`.
  * @param {{ routingHint?: boolean }} [config]
  */
 export function apply(ctx, config = {}) {
@@ -162,19 +178,15 @@ export function apply(ctx, config = {}) {
   })
 
   if (config?.routingHint !== false) {
-    ctx.inject(['systemPrompt'], (scope) => {
-      scope.systemPrompt.section({
-        name: ROUTING_SECTION_NAME,
-        order: 850,
-        text: ROUTING_HINT,
-      })
-      state.routingHintRegistered = true
+    ctx.systemPrompt.section({
+      name: ROUTING_SECTION_NAME,
+      order: 850,
+      text: ROUTING_HINT,
     })
+    state.routingHintRegistered = true
   }
 
-  ctx.inject(['tools'], (scope) => {
-    scope.tools.register(createProbeTool({ provider, state }))
-  })
+  ctx.tools.register(createProbeTool({ provider, state }))
 
   ctx.logger?.info?.(`${TAG} loaded v${PLUGIN_VERSION}`)
 }

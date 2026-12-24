@@ -18,8 +18,12 @@ and releases use [semantic versioning](https://semver.org/).
 - **Upstream 3.1.0 sync and DSH 0.3.0-rc.5 target.** The skills, router, docs, and site now
   include upstream 3.1.0: the router-first installation line, resumable Game Loop hand-overs,
   the full router skill list, the Unity 6.7 LTS baseline, and the Godot 4.8 checks. The DSH
-  bundle is now `3.1.0-dsh.2` and declares `engines.dsh` `^0.3.0-rc.5`. The skills-provider,
-  prompt-section, and tool calls were checked against the rc.5 API and needed no code migration.
+  bundle is now `3.1.0-dsh.2` and declares `engines.dsh` `^0.3.0-rc.5`. Live rc.5 verification
+  found the probe missing: its output schema used an object-valued `additionalProperties`,
+  which DSH's enforced JSON-schema subset rejects. The schema now declares the ten categories
+  explicitly, and the prompt section and probe register through top-level declared services
+  so activation fails loudly instead of partially mounting. All 83 skills, the routing hint,
+  and the probe were confirmed in a live rc.5 session.
 
 ## [3.1.0] - 2026-12-20 — Skills start on their own
 
