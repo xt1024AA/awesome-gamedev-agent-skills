@@ -71,12 +71,12 @@ Open-source game development skills for AI coding agents. Created and maintained
      linking to the sponsor email. When standard sponsors sign, they go in a two-per-row table of
      960x480 PNGs shown at width 380. All banners live in docs/assets/sponsors/. -->
 <p align="center">
-  <a href="https://mable.gg/mcp?utm_source=agds&amp;utm_medium=sponsorship&amp;utm_campaign=agds_readme_2612&amp;ref=agds-sponsor">
+  <a href="https://mable.gg/mcp?utm_source=agds&amp;utm_medium=sponsorship&amp;utm_campaign=agds_readme_2612&amp;utm_content=banner_h&amp;ref=agds-sponsor">
     <img src="docs/assets/sponsors/mable.png" width="820"
-         alt="Made a game? Publish on Mable and get players. Mable MCP: assets, publishing, players and analytics.">
+         alt="Your AI codes it. Mable makes it look like this. 3D characters, animation, sound and music in one MCP. 500 free credits a week.">
   </a>
   <br>
-  <sub>Sponsored · <a href="https://mable.gg/mcp?utm_source=agds&amp;utm_medium=sponsorship&amp;utm_campaign=agds_readme_2612&amp;ref=agds-sponsor">Mable</a></sub>
+  <sub>Sponsored · <a href="https://mable.gg/mcp?utm_source=agds&amp;utm_medium=sponsorship&amp;utm_campaign=agds_readme_2612&amp;utm_content=banner_h&amp;ref=agds-sponsor">Mable</a></sub>
 </p>
 
 <p align="center">
@@ -212,7 +212,7 @@ For a long run in Claude Code or Codex, start with `/goal` so the agent keeps go
 between turns, for example
 `/goal Game Loop has handed over a tested build of my racer, or stop after 3 hours`.
 If the agent keeps its optional [journal](skills/workflows/game-loop/references/checkpoints.md),
-it picks up from the last good build when you reopen the project.
+it picks up from the last good build when you reopen the project (or tell it where the journal is).
 
 [Start a game](#quick-start) · [How the agent chooses an engine](skills/workflows/game-loop/references/direction.md) ·
 [Long sessions](docs/INSTALLATION.md#long-sessions) · [Browser playtests](skills/web-engines/web-game-playtest/SKILL.md)
