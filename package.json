@@ -1,6 +1,6 @@
 {
   "name": "dsh-awesome-gamedev-agent-skills",
-  "version": "3.0.1-dsh.1",
+  "version": "3.1.0-dsh.2",
   "private": true,
   "description": "DeepSeek Harness plugin for awesome-gamedev-agent-skills: 82 game-development skills plus the router, registered through DSH's native skills provider.",
   "type": "module",
@@ -36,7 +36,7 @@
     }
   },
   "engines": {
-    "dsh": "^0.3.0-rc.4",
+    "dsh": "^0.3.0-rc.5",
     "node": ">=22"
   },
   "license": "Apache-2.0"

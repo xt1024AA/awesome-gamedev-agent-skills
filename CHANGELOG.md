@@ -13,6 +13,14 @@ and releases use [semantic versioning](https://semver.org/).
   check. Install the folder from DSH **Plugins** > **Add plugin**; see [the plugin guide](docs/DSH.md). No skills
   were renamed: the [same-name audit](docs/DSH.md#same-name-skills) found no clashes.
 
+### Changed
+
+- **Upstream 3.1.0 sync and DSH 0.3.0-rc.5 target.** The skills, router, docs, and site now
+  include upstream 3.1.0: the router-first installation line, resumable Game Loop hand-overs,
+  the full router skill list, the Unity 6.7 LTS baseline, and the Godot 4.8 checks. The DSH
+  bundle is now `3.1.0-dsh.2` and declares `engines.dsh` `^0.3.0-rc.5`. The skills-provider,
+  prompt-section, and tool calls were checked against the rc.5 API and needed no code migration.
+
 ## [3.1.0] - 2026-12-20 — Skills start on their own
 
 ### Changed

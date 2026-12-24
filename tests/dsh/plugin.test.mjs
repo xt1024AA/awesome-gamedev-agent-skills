@@ -241,7 +241,7 @@ test('the bundle manifest describes a local DSH plugin with the shipped files', 
   assert.equal(pkg.exports['./icon'], './icon.svg')
   assert.equal(pkg.exports['./locale/*.json'], './locale/*.json')
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
-  assert.equal(pkg.engines.dsh, '^0.3.0-rc.4')
+  assert.equal(pkg.engines.dsh, '^0.3.0-rc.5')
   assert.match(pkg.engines.node, /^>=22/)
   for (const file of ['index.js', 'lib', 'skills', 'router', 'locale', 'icon.svg', 'cordis.patch.yml', 'docs/*.md', 'docs/assets', 'docs/dsh-preview.svg', 'tests/dsh']) {
     assert.ok(pkg.files.includes(file), `package files includes ${file}`)

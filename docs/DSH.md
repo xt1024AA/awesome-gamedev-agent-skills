@@ -10,7 +10,7 @@ The bundle lives on the `DSH-awesome-gamedev-agent-skills` branch. Upstream skil
 2. Make sure the **Awesome GameDev Agent Skills** bundle and plugin entries are enabled.
 3. Start a new session. The built-in `skill` tool can now see all 83 entries; `/router` and `/game-loop` load directly.
 
-The manifest targets DSH `^0.3.0-rc.4` and Node 22 or newer. The plugin was built against the 0.3.0-rc.4 skills-provider API and runs on Node 24 in local tests.
+The manifest targets DSH `^0.3.0-rc.5` and Node 22 or newer. The plugin's skills-provider, prompt-section, and tool calls were checked against the 0.3.0-rc.5 API, and the local test suite runs on Node 24. This branch currently bundles upstream 3.1.0.
 
 Adding the bundle uses DSH's normal local-bundle mechanism. The skill files are read from this repository, so keep the checkout in place (or install from a copy you intend to keep).
 
@@ -111,7 +111,7 @@ The `skills/`, `router/`, and upstream documentation are left in their original 
 ## Troubleshooting
 
 - **A skill is missing from the catalog:** confirm the bundle is enabled, start a new session, and run `awesome_gamedev_probe`. If `ok` is false, read `listError`; the discovery error names the malformed or missing `SKILL.md`.
-- **`/router` is not recognized as a skill:** confirm the plugin logged `[awesome-gamedev] loaded v3.0.1-dsh.1` and that the session started after installation. Skills installed into a profile are not retroactively added to sessions that were already open.
+- **`/router` is not recognized as a skill:** confirm the plugin logged `[awesome-gamedev] loaded v3.1.0-dsh.2` and that the session started after installation. Skills installed into a profile are not retroactively added to sessions that were already open.
 - **Editing a skill:** edit the original `SKILL.md`; loading a skill always reads the current body. The catalog (names and descriptions) is built once per plugin instance, so reload the plugin or open a new session after changing frontmatter.
 - **Uninstalling:** remove the bundle from Plugins. No project files or user settings were changed by installing it.
 
